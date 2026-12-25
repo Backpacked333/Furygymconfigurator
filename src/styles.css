@@ -3672,6 +3672,17 @@ h3 {
   .stage-title {
     gap: 4px 14px;
   }
+  /* The view switch keeps its width, so the tagline would slide underneath it. */
+  .stage-heading h1 > span {
+    display: none;
+  }
+}
+@media (max-width: 1000px) {
+  /* The summary bar repeats the size, finish and draft wording dropped here. */
+  .stage-heading > .eyebrow,
+  .stage-title .studio-meta {
+    display: none;
+  }
 }
 @media (max-width: 820px) {
   .stage-header {
