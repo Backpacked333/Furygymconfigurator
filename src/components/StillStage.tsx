@@ -214,10 +214,27 @@ export function Filmstrip({
             group,
             waiting,
             url,
+            placeholder: <AngleSketch angle={id} />,
             accessibleLabel: `${label} ${group === 'interior' ? 'interior' : 'exterior'} view${waiting ? ', rendering' : ''}`,
           }
         },
       )}
     />
+  )
+}
+
+/** What an angle shows, drawn as lines: a tile's picture until (or instead of) its rendered one. */
+const ANGLE_SKETCHES: Partial<Record<AngleId, string>> = {
+  'front-left': 'M3 9 25 13V27L3 21ZM3 9 15 5 37 8 25 13M37 8V20L25 27M7 13 19 15.3V22.4L7 19.2Z',
+  front: 'M3 8H37V24H3ZM7 12H33V20.5H7ZM15.6 12V20.5M24.4 12V20.5',
+  left: 'M12 7H28V25H12ZM12 10.5H28',
+  'rear-left': 'M37 9 15 13V27L37 21ZM37 9 25 5 3 8 15 13M3 8V20L15 27',
+  entry: 'M3 5H37V27H3ZM12 11H28V20H12ZM3 5 12 11M37 5 28 11M3 27 12 20M37 27 28 20',
+}
+function AngleSketch({ angle }: { angle: AngleId }) {
+  return (
+    <svg className="angle-sketch" viewBox="0 0 40 32" aria-hidden="true">
+      <path d={ANGLE_SKETCHES[angle]} />
+    </svg>
   )
 }

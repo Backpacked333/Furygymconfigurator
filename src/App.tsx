@@ -13,7 +13,7 @@ import {
   Bookmark,
   ChevronDown,
   CircleHelp,
-  ExternalLink,
+  Info,
   RotateCcw,
   Share2,
 } from 'lucide-react'
@@ -103,7 +103,8 @@ export default function App() {
   // An explicit choice (panel or ?quality=) is never overridden by the performance governor.
   const qualityChosen = useRef(new URLSearchParams(window.location.search).has('quality'))
   const [dialog, setDialog] = useState<Dialog>(null),
-    [toast, setToast] = useState(initialNotice),
+    // `undoes`: the design the message is about, while one Undo still takes it back.
+    [toast, setToast] = useState<{ message: string; undoes?: Config }>({ message: initialNotice }),
     [reset, setReset] = useState(0)
   const [autoRotate, setAutoRotate] = useState(false),
     [mobilePanel, setMobilePanel] = useState(true),
@@ -268,10 +269,10 @@ export default function App() {
   const fullscreen = useFullscreen(frame)
   const captureRef = useRef<(() => Promise<string>) | null>(null),
     timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const notify = useCallback((s: string) => {
-    setToast(s)
+  const notify = useCallback((message: string, undoes?: Config) => {
+    setToast({ message, undoes })
     if (timer.current) clearTimeout(timer.current)
-    timer.current = setTimeout(() => setToast(''), 6500)
+    timer.current = setTimeout(() => setToast({ message: '' }), 6500)
   }, [])
   const chooseQuality = useCallback((next: Quality) => {
     qualityChosen.current = true
@@ -327,7 +328,7 @@ export default function App() {
     if (url !== null && trace && sceneStarted) warmCloud(url)
   }, [trace, sceneStarted])
   useEffect(() => {
-    if (initialNotice) timer.current = setTimeout(() => setToast(''), 6500)
+    if (initialNotice) timer.current = setTimeout(() => setToast({ message: '' }), 6500)
     return () => {
       if (timer.current) clearTimeout(timer.current)
     }
@@ -347,19 +348,17 @@ export default function App() {
   }, [dialog, undo, redo])
   const signature = (id: SignatureId) => {
     const build = SIGNATURES.find((s) => s.id === id)!
-    if (
-      !window.confirm(
-        `Apply the ${build.name} build? This replaces your current design, including product family, size, and equipment. You can undo the change.`,
-      )
-    )
-      return
-    setConfig(structuredClone(build.config))
+    const next = structuredClone(build.config)
+    setConfig(next)
     setCamera(build.camera)
     setView('exterior')
     setAngle(DEFAULT_ANGLE)
     lastAngles.current.exterior = DEFAULT_ANGLE
     setReset((r) => r + 1)
-    notify(`${build.name} applied. Every option stays editable; the build still requires a quote.`)
+    notify(
+      `${build.name} applied. Every option stays editable; the build still requires a quote.`,
+      next,
+    )
   }
   const download = async () => {
     if (downloading) return
@@ -463,7 +462,7 @@ export default function App() {
                             ? 'LOADING'
                             : 'PATH TRACED'}
                     </strong>
-                    {backend && (mode === 'live' || livePreview) && (
+                    {BENCH && backend && (mode === 'live' || livePreview) && (
                       <span className="render-backend">
                         {backend === 'webgpu' ? 'WebGPU' : 'WebGL 2'} · {quality}
                       </span>
@@ -686,7 +685,19 @@ export default function App() {
           </button>
         }
       />
-      <ConfiguratorNotification message={toast} onDismiss={() => setToast('')} />
+      <ConfiguratorNotification
+        message={toast.message}
+        onDismiss={() => setToast({ message: '' })}
+        onUndo={
+          toast.undoes && toast.undoes === config && canUndo
+            ? () => {
+                undo()
+                setToast({ message: '' })
+              }
+            : undefined
+        }
+        inDialog={dialog !== null}
+      />
       {BENCH && <BenchPanel />}
       {dialog === 'estimate' && <EstimateDialog config={config} onClose={close} />}
       {dialog === 'share' && <ShareDialog config={config} onClose={close} notify={notify} />}
@@ -754,20 +765,15 @@ export default function App() {
           <button
             className="secondary full"
             onClick={() => {
-              if (
-                window.confirm(
-                  'Reset to the original Studio concept? Saved builds will not be deleted.',
-                )
-              ) {
-                setConfig(structuredClone(DEFAULT_CONFIG))
-                setCamera(DEFAULT_CAMERA)
-                setView('exterior')
-                setAngle(DEFAULT_ANGLE)
-                lastAngles.current.exterior = DEFAULT_ANGLE
-                setReset((r) => r + 1)
-                close()
-                notify('Your design is reset. Undo is available.')
-              }
+              const next = structuredClone(DEFAULT_CONFIG)
+              setConfig(next)
+              setCamera(DEFAULT_CAMERA)
+              setView('exterior')
+              setAngle(DEFAULT_ANGLE)
+              lastAngles.current.exterior = DEFAULT_ANGLE
+              setReset((r) => r + 1)
+              close()
+              notify('Back to the original Studio concept. Saved builds are kept.', next)
             }}
           >
             <RotateCcw size={16} /> Start fresh
@@ -889,5 +895,5 @@ function SceneActivity({ updating, config }: { updating: boolean; config: Config
   )
 }
 function InfoIcon() {
-  return <ExternalLink size={10} />
+  return <Info size={11} />
 }

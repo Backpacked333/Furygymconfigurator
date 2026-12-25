@@ -96,7 +96,8 @@ export default function ConfigPanel({
   traceSupported: boolean
   /** A cloud renderer is configured: it path traces resting views for any device. */
   cloud: boolean
-  notify: (message: string) => void
+  /** `undoes`: the design a message is about, when one Undo takes it back. */
+  notify: (message: string, undoes?: Config) => void
   onPlan: () => void
   onSignature: (id: SignatureId) => void
 }) {
@@ -123,16 +124,10 @@ export default function ConfigPanel({
       )
       return
     }
-    if (
-      c.items.length > 0 &&
-      !window.confirm(
-        'Replace the current equipment layout with this package? Your previous layout will remain available through Undo.',
-      )
-    )
-      return
     onChange(next)
     notify(
       `${PACKAGES.find((p) => p.id === id)!.name} layout applied. You can customize every item.`,
+      next,
     )
   }
   const onFieldChange = (change: ConfigPanelChange) => {
@@ -146,7 +141,8 @@ export default function ConfigPanel({
         onChange(next)
         if (c.family !== change.value)
           notify(
-            `${productFamily(change.value).name} selected. Family-specific openings, doors, and additions are reset. Undo restores the previous design.`,
+            `${productFamily(change.value).name} selected. Family-specific openings, doors, and additions are reset.`,
+            next,
           )
         return
       }

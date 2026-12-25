@@ -55,7 +55,34 @@
 .native-browse {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* Its place in the middle goes to the library's own entry. */
+.fury-native-library .header-center {
+  display: none;
+}
+/* The library's entry sits with the other header actions rather than adrift between them. */
+.header > .native-browse {
+  margin-left: auto;
+  margin-right: 23px;
+}
+@media (max-width: 480px) {
+  .header > .native-browse {
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: 0;
+    justify-content: center;
+  }
+  .header > .native-browse > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
 }
 
 .library-set-status {
@@ -128,7 +155,7 @@
 .library-animation-note {
   display: block;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
 }
 .library-set-actions {
   display: flex;
@@ -180,7 +207,7 @@
   bottom: 2px;
   left: 3px;
   overflow: hidden;
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 0.04em;
   color: var(--text);
   text-overflow: ellipsis;
@@ -418,14 +445,14 @@
   justify-content: center;
   height: 100%;
   padding: 3px;
-  color: var(--text);
-  font-size: 9px;
-  line-height: 1.2;
+  color: var(--muted);
+  /* Only the state is drawn: the tile's own label already names the view. */
+  font-size: 0;
 }
 .fury-prototype .prototype-camera-placeholder small {
-  margin-top: 3px;
-  font-size: 7px;
-  color: var(--text);
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: center;
 }
 .fury-prototype .prototype-warning {
   color: var(--text);
@@ -580,7 +607,7 @@
     font-size: 10px;
   }
   .fury-prototype .prototype-image-label span {
-    font-size: 9px;
+    font-size: 10px;
   }
   .fury-prototype .prototype-image-status {
     padding-bottom: 4px;
@@ -588,9 +615,6 @@
   }
   .fury-prototype .prototype-image-status button {
     font-size: 10px;
-  }
-  .fury-prototype .prototype-camera-placeholder {
-    font-size: 8px;
   }
 }
 @media (max-width: 390px) {

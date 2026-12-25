@@ -8,6 +8,10 @@
   --bg: #f2f2f2;
   --panel: #fff;
   --surface: #f5f5f5;
+  /* Under the pointer, pressed or open: one step darker than any surface it sits on. */
+  --hover: #ebebeb;
+  /* A control's own shape on a surface: an off switch, an empty track, a checkbox. */
+  --control: #b4b4b4;
   --line: #d4d4d4;
   --text: #171717;
   --muted: #626262;
@@ -76,7 +80,7 @@
 }
 .family-card span,
 .opening-card span {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--accent);
   margin-top: auto;
 }
@@ -222,18 +226,18 @@ h3 {
 .brand-divider {
   height: 24px;
   width: 1px;
-  background: var(--surface);
+  background: var(--line);
   margin: 0 7px;
 }
 .brand small {
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.7;
   letter-spacing: 0.13em;
   color: var(--text);
 }
 .header-center {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   display: flex;
   gap: 9px;
@@ -303,7 +307,7 @@ h3 {
   background: var(--surface);
   box-shadow:
     0 0 0 1px rgb(0 0 0 / 0.06),
-    0 18px 50px rgb(0 0 0 / 0.35);
+    0 14px 40px rgb(0 0 0 / 0.16);
 }
 .still-stage.is-tall {
   aspect-ratio: 4 / 5;
@@ -338,7 +342,7 @@ h3 {
 }
 
 .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.19em;
   line-height: 1.6;
   font-weight: 600;
@@ -372,12 +376,12 @@ h3 {
   justify-content: center;
   align-items: center;
   gap: 4px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   position: relative;
 }
 .panel-tabs button > span {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--text);
 }
@@ -410,7 +414,7 @@ h3 {
 }
 .panel-title > .eyebrow {
   color: var(--text);
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 0.21em;
 }
 .panel-title h2 {
@@ -430,14 +434,14 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   margin: 25px 0 12px;
   color: var(--text);
 }
 .section-label > span {
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   font-weight: 400;
 }
 .size-options {
@@ -458,7 +462,7 @@ h3 {
   background: var(--surface);
 }
 .size-card:hover {
-  background: var(--surface);
+  background: var(--hover);
 }
 .size-card-top {
   display: flex;
@@ -472,7 +476,7 @@ h3 {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   display: grid;
   place-items: center;
   color: var(--text);
@@ -497,9 +501,9 @@ h3 {
 }
 .size-card-bottom small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 5px;
-  color: var(--text);
+  color: var(--muted);
 }
 .spec-strip {
   display: grid;
@@ -511,7 +515,7 @@ h3 {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text);
 }
 .spec-strip b {
@@ -534,7 +538,7 @@ h3 {
   margin-top: 1px;
 }
 .included p {
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.7;
   color: var(--text);
 }
@@ -582,11 +586,11 @@ h3 {
 .inspiration-list strong {
   display: block;
   font-weight: 500;
-  font-size: 10px;
+  font-size: 12px;
 }
 .inspiration-list small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text);
   margin-top: 5px;
 }
@@ -606,7 +610,7 @@ h3 {
   border-top: 1px solid var(--line);
 }
 .panel-next > span {
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   color: var(--text);
   display: flex;
@@ -621,7 +625,7 @@ h3 {
   gap: 9px;
   align-items: center;
   color: var(--accent);
-  font-size: 9px;
+  font-size: 11px;
 }
 .summary-bar {
   min-height: 93px;
@@ -659,8 +663,8 @@ h3 {
 }
 .summary-product > div > span {
   display: block;
-  font-size: 9px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   margin-top: 6px;
 }
 .summary-estimate {
@@ -674,7 +678,7 @@ h3 {
   gap: 6px;
   align-items: center;
   justify-content: flex-end;
-  font-size: 7px;
+  font-size: 10px;
   color: var(--text);
   letter-spacing: 0.12em;
 }
@@ -690,7 +694,7 @@ h3 {
   margin-top: 2px;
 }
 .summary-estimate strong small {
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 400;
   color: var(--text);
   letter-spacing: 0;
@@ -698,8 +702,8 @@ h3 {
 }
 .summary-estimate > small {
   display: block;
-  font-size: 7px;
-  color: var(--text);
+  font-size: 10px;
+  color: var(--muted);
   margin-top: 3px;
 }
 .primary {
@@ -716,7 +720,7 @@ h3 {
   min-height: 44px;
 }
 .primary:hover:not(:disabled) {
-  background: var(--accent);
+  background: #333;
 }
 .brief-cta {
   min-width: 230px;
@@ -730,7 +734,7 @@ h3 {
 }
 .brief-cta small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--ink);
   font-weight: 400;
   margin-top: 4px;
@@ -761,14 +765,14 @@ h3 {
   border-radius: 7px;
 }
 .finish-options strong {
-  font-size: 9px;
+  font-size: 11px;
   display: block;
   font-weight: 400;
   margin-top: 10px;
 }
 .finish-options small {
-  font-size: 7px;
-  color: var(--text);
+  font-size: 10px;
+  color: var(--muted);
   display: block;
   margin-top: 4px;
 }
@@ -789,8 +793,8 @@ h3 {
 }
 .toggle-row small {
   display: block;
-  color: var(--text);
-  font-size: 8px;
+  color: var(--muted);
+  font-size: 11px;
   line-height: 1.5;
   margin-top: 5px;
 }
@@ -800,7 +804,7 @@ h3 {
   height: 18px;
   padding: 3px;
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--control);
   transition: background 0.2s;
 }
 .switch > span {
@@ -808,14 +812,14 @@ h3 {
   border-radius: 50%;
   height: 12px;
   width: 12px;
-  background: var(--surface);
+  background: var(--panel);
   transition: transform 0.2s;
 }
 .switch.on {
   background: var(--accent);
 }
 .switch.on > span {
-  background: var(--surface);
+  background: var(--panel);
   transform: translateX(13px);
 }
 .separated {
@@ -837,10 +841,10 @@ h3 {
 }
 .addon.selected {
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--accent);
 }
 .addon:hover {
-  background: var(--surface);
+  background: var(--hover);
 }
 .addon-icon {
   width: 28px;
@@ -854,19 +858,19 @@ h3 {
 }
 .addon strong {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
 }
 .addon small {
   display: block;
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   line-height: 1.55;
   margin-top: 4px;
 }
 .addon b {
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   font-weight: 400;
   display: block;
   margin-top: 7px;
@@ -874,7 +878,7 @@ h3 {
 .check-square {
   height: 16px;
   width: 16px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   border-radius: 3px;
   display: grid;
   place-items: center;
@@ -887,7 +891,7 @@ h3 {
 }
 .inline-notice {
   margin-top: 14px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text);
   line-height: 1.6;
   border-left: 2px solid var(--line);
@@ -908,23 +912,23 @@ h3 {
   color: var(--text);
 }
 .package-options > button.selected {
-  border-color: var(--line);
+  border-color: var(--accent);
   background: var(--surface);
 }
 .package-options > button:hover {
-  background: var(--surface);
+  background: var(--hover);
 }
 .package-options strong {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   font-weight: 500;
   margin-top: 9px;
 }
 .package-options small {
   display: block;
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   margin-top: 4px;
 }
 .package-check {
@@ -949,15 +953,15 @@ h3 {
   flex: 1;
 }
 .plan-button strong {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   display: block;
 }
 .plan-button small {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   margin-top: 4px;
-  color: var(--text);
+  color: var(--muted);
 }
 .floor-options {
   display: flex;
@@ -968,7 +972,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
+  font-size: 12px;
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 10px;
@@ -980,7 +984,7 @@ h3 {
   border: 1px solid var(--line);
 }
 .floor-options .selected {
-  border-color: var(--line);
+  border-color: var(--accent);
 }
 .floor-options button > svg {
   margin-left: auto;
@@ -1022,13 +1026,13 @@ h3 {
   border-bottom: 1px solid var(--line);
 }
 .catalog strong {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   display: block;
 }
 .catalog small {
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   display: block;
   margin-top: 3px;
 }
@@ -1079,7 +1083,7 @@ h3 {
 .time-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text);
 }
 .time-labels > span {
@@ -1092,8 +1096,8 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 9px;
-  margin-bottom: 17px;
-  font-size: 10px;
+  margin: 18px 0;
+  font-size: 12px;
 }
 .segmented {
   display: flex;
@@ -1104,13 +1108,16 @@ h3 {
 }
 .segmented button {
   padding: 6px 9px;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text);
   border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 .segmented .active {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--ink);
 }
 .nature-note {
   border: 1px solid var(--line);
@@ -1136,11 +1143,18 @@ h3 {
   color: var(--muted);
 }
 .small {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.7;
 }
 .toggle-row + .muted {
   margin-top: 10px;
+}
+/* A note between a heading and its options keeps clear of both. */
+.section-label + .muted {
+  margin-bottom: 14px;
+}
+.inline-notice + .panel-title {
+  margin-top: 24px;
 }
 .full {
   width: 100%;
@@ -1159,11 +1173,11 @@ h3 {
   min-height: 43px;
 }
 .secondary:hover {
-  background: var(--surface);
+  background: var(--hover);
 }
 .dimension-label {
   font-family: var(--display);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
   color: var(--text);
   background: var(--surface);
@@ -1216,7 +1230,7 @@ h3 {
 }
 .loading-eyebrow {
   margin: 0 0 10px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
   color: var(--text);
@@ -1244,7 +1258,7 @@ h3 {
   justify-content: space-between;
   gap: 10px;
   color: var(--text);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
@@ -1305,7 +1319,7 @@ h3 {
   font-size: 19px;
 }
 .loading-experience.is-compact .loading-eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   margin-bottom: 8px;
 }
 .loading-experience.is-compact .work-progress {
@@ -1446,6 +1460,8 @@ h3 {
 }
 .modal-content {
   padding: 29px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 .modal-header {
   display: flex;
@@ -1455,7 +1471,7 @@ h3 {
 }
 .modal-header .eyebrow {
   color: var(--text);
-  font-size: 7px;
+  font-size: 10px;
 }
 .modal-header h2 {
   font-size: 25px;
@@ -1479,7 +1495,7 @@ h3 {
   color: var(--text);
 }
 .icon-button:hover {
-  background: var(--surface);
+  background: var(--hover);
 }
 .notice {
   padding: 14px;
@@ -1496,7 +1512,7 @@ h3 {
   margin-top: 2px;
 }
 .notice p {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   line-height: 1.7;
 }
@@ -1538,7 +1554,7 @@ h3 {
 }
 .finance > .eyebrow {
   color: var(--text);
-  font-size: 7px;
+  font-size: 10px;
 }
 .finance h3 {
   font-size: 20px;
@@ -1553,7 +1569,7 @@ h3 {
   margin: 21px 0;
 }
 .finance-fields label {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text);
 }
 .finance-fields input,
@@ -1581,22 +1597,22 @@ h3 {
   letter-spacing: -0.04em;
 }
 .finance-result small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   margin-left: 4px;
   letter-spacing: 0;
 }
 .finance-result > span {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text);
 }
 .finance > .small {
   margin-top: 12px;
   color: var(--text);
-  font-size: 9px;
+  font-size: 11px;
 }
 .field-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   display: block;
   margin-bottom: 17px;
@@ -1618,7 +1634,7 @@ h3 {
 }
 .field-label textarea::placeholder,
 .field-label input::placeholder {
-  color: var(--text);
+  color: var(--muted);
 }
 .share-visual {
   display: flex;
@@ -1640,7 +1656,7 @@ h3 {
 .share-visual small {
   display: block;
   font-family: 'DM Sans', sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0;
   margin-top: 6px;
   color: var(--text);
@@ -1666,7 +1682,7 @@ h3 {
 }
 .brief-includes span {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.7;
   color: var(--text);
   margin-top: 6px;
@@ -1682,7 +1698,7 @@ h3 {
 }
 .save-row > .primary {
   padding: 12px 15px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .save-row + .small {
   margin: 13px 0 24px;
@@ -1711,7 +1727,7 @@ h3 {
   color: var(--text);
 }
 .saved-visual > .icon-button:hover {
-  background: var(--surface);
+  background: var(--hover);
 }
 .saved-card h3 {
   font-size: 12px;
@@ -1719,7 +1735,7 @@ h3 {
   overflow-wrap: anywhere;
 }
 .saved-card > p {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--text);
   margin-top: 6px;
   line-height: 1.7;
@@ -1730,7 +1746,7 @@ h3 {
   align-items: center;
   gap: 7px;
   margin-top: 17px;
-  font-size: 9px;
+  font-size: 11px;
 }
 .saved-actions > label {
   display: flex;
@@ -1747,7 +1763,7 @@ h3 {
   gap: 4px;
   align-items: center;
   color: var(--accent);
-  font-size: 9px;
+  font-size: 11px;
 }
 .empty-library {
   padding: 35px;
@@ -1785,7 +1801,7 @@ h3 {
 .comparison table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10px;
+  font-size: 12px;
   text-align: left;
 }
 .comparison th,
@@ -1822,7 +1838,7 @@ h3 {
   position: absolute;
   left: 0;
   top: 2px;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text);
 }
 .help-grid strong {
@@ -1851,7 +1867,7 @@ h3 {
   flex-shrink: 0;
 }
 .plan-heading .eyebrow {
-  font-size: 7px;
+  font-size: 10px;
   color: var(--text);
 }
 .plan-heading h2 {
@@ -1862,7 +1878,7 @@ h3 {
   margin-top: 9px;
 }
 .plan-heading p {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   margin-top: 9px;
 }
@@ -1894,7 +1910,7 @@ h3 {
   padding: 10px 16px;
   min-height: 41px;
   color: var(--text);
-  font-size: 10px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 .plan-toolbar > span {
@@ -1906,14 +1922,14 @@ h3 {
   display: flex;
   gap: 5px;
   align-items: center;
-  font-size: 9px;
+  font-size: 11px;
   padding: 2px 0;
   color: var(--text);
 }
 .plan-disclaimer {
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.8;
-  color: var(--text);
+  color: var(--muted);
   margin-top: 13px;
   text-align: center;
   max-width: 480px;
@@ -1962,7 +1978,7 @@ h3 {
     font-size: 12px;
   }
   .size-card-bottom small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .panel-title p {
     font-size: 13px;
@@ -1971,7 +1987,7 @@ h3 {
     font-size: 12px;
   }
   .inspiration-list small {
-    font-size: 10px;
+    font-size: 12px;
   }
   .summary-bar {
     min-height: 100px;
@@ -2000,7 +2016,7 @@ h3 {
   }
   .summary-product > div > span {
     max-width: 180px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .brief-cta {
     min-width: 195px;
@@ -2031,13 +2047,13 @@ h3 {
     margin: 0 3px;
   }
   .brand small {
-    font-size: 7px;
+    font-size: 10px;
   }
   .header-actions {
     gap: 19px;
   }
   .header-actions button {
-    font-size: 10px;
+    font-size: 12px;
   }
   .header-actions .help-button {
     display: none;
@@ -2068,10 +2084,10 @@ h3 {
   .panel-tabs button {
     flex-direction: row;
     gap: 7px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .panel-tabs button > span {
-    font-size: 7px;
+    font-size: 10px;
   }
   .panel-tabs button[aria-selected='true']:after {
     left: 15px;
@@ -2093,7 +2109,7 @@ h3 {
     font-size: 11px;
   }
   .panel-title > .eyebrow {
-    font-size: 7px;
+    font-size: 10px;
   }
   .section-label {
     margin-top: 20px;
@@ -2114,7 +2130,7 @@ h3 {
     font-size: 12px;
   }
   .size-card-bottom small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .panel-next {
     display: none;
@@ -2136,23 +2152,23 @@ h3 {
     justify-content: flex-start;
   }
   .summary-estimate button > span {
-    font-size: 6px;
+    font-size: 10px;
   }
   .summary-estimate strong {
     font-size: 22px;
   }
   .summary-estimate > small {
-    font-size: 6px;
+    font-size: 10px;
   }
   .brief-cta {
     min-width: 175px;
     padding: 14px 15px;
   }
   .brief-cta > span {
-    font-size: 10px;
+    font-size: 12px;
   }
   .brief-cta small {
-    font-size: 7px;
+    font-size: 10px;
   }
 
   .panel-closed .stage {
@@ -2166,7 +2182,7 @@ h3 {
     bottom: 93px;
     left: 16px;
     max-width: calc(100vw - 32px);
-    font-size: 10px;
+    font-size: 12px;
     padding: 12px 14px;
   }
   .floor-plan {
@@ -2181,14 +2197,14 @@ h3 {
   .plan-toolbar {
     min-height: 30px;
     padding: 7px 10px;
-    font-size: 8px;
+    font-size: 11px;
     gap: 10px;
     position: absolute;
     bottom: 57px;
     left: 20px;
   }
   .plan-toolbar button {
-    font-size: 8px;
+    font-size: 11px;
   }
   .plan-toolbar button > svg {
     width: 12px;
@@ -2229,7 +2245,7 @@ h3 {
     gap: 11px;
   }
   .brief-cta small {
-    font-size: 6px;
+    font-size: 10px;
   }
   .summary-estimate strong {
     font-size: 20px;
@@ -2253,7 +2269,7 @@ h3 {
     gap: 8px;
   }
   .finance-fields label {
-    font-size: 7px;
+    font-size: 10px;
   }
   .modal-content {
     padding: 21px;
@@ -2308,7 +2324,7 @@ h3 {
     font-size: 12px;
   }
   .header-center {
-    font-size: 10px;
+    font-size: 11px;
   }
   .panel-wrapper {
     width: clamp(350px, 27vw, 400px);
@@ -2324,10 +2340,10 @@ h3 {
     gap: 4px;
   }
   .panel-tabs button > span {
-    font-size: 9px;
+    font-size: 11px;
   }
   .panel-title > .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
   .panel-title h2 {
     font-size: 28px;
@@ -2341,7 +2357,7 @@ h3 {
     margin-top: 23px;
   }
   .section-label > span {
-    font-size: 9px;
+    font-size: 11px;
   }
   .size-card {
     padding: 13px;
@@ -2356,22 +2372,22 @@ h3 {
     font-size: 13px;
   }
   .size-card-bottom small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .spec-strip b {
     font-size: 14px;
   }
   .spec-strip span {
-    font-size: 10px;
+    font-size: 11px;
   }
   .included p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .inspiration-list strong {
     font-size: 12px;
   }
   .inspiration-list small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .inspiration-list > button {
     padding: 13px 0;
@@ -2380,7 +2396,7 @@ h3 {
     padding: 18px 26px;
   }
   .panel-next > span {
-    font-size: 8px;
+    font-size: 10px;
   }
   .panel-next > button {
     font-size: 11px;
@@ -2394,17 +2410,17 @@ h3 {
     font-size: 14px;
   }
   .summary-product > div > span {
-    font-size: 10px;
+    font-size: 11px;
     max-width: none;
   }
   .summary-estimate button > span {
-    font-size: 9px;
+    font-size: 11px;
   }
   .summary-estimate strong {
     font-size: 27px;
   }
   .summary-estimate > small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .brief-cta {
     min-width: 235px;
@@ -2413,28 +2429,28 @@ h3 {
     font-size: 13px;
   }
   .brief-cta small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .finish-options strong {
     font-size: 11px;
   }
   .finish-options small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .toggle-row strong {
     font-size: 12px;
   }
   .toggle-row small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .addon strong {
     font-size: 12px;
   }
   .addon small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .addon b {
-    font-size: 10px;
+    font-size: 11px;
   }
   .inline-notice {
     font-size: 11px;
@@ -2443,13 +2459,13 @@ h3 {
     font-size: 12px;
   }
   .package-options small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .plan-button strong {
     font-size: 12px;
   }
   .plan-button small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .floor-options > button {
     font-size: 12px;
@@ -2461,19 +2477,19 @@ h3 {
     font-size: 12px;
   }
   .catalog small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .environment-card > span {
     font-size: 12px;
   }
   .time-labels {
-    font-size: 10px;
+    font-size: 11px;
   }
   .setting-row {
     font-size: 12px;
   }
   .segmented button {
-    font-size: 10px;
+    font-size: 11px;
     padding: 7px 10px;
   }
   .small {
@@ -2483,7 +2499,7 @@ h3 {
     font-size: 12px;
   }
   .plan-heading .eyebrow {
-    font-size: 9px;
+    font-size: 11px;
   }
   .plan-toolbar {
     font-size: 12px;
@@ -2492,7 +2508,7 @@ h3 {
     font-size: 11px;
   }
   .plan-disclaimer {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .modal {
@@ -2521,13 +2537,13 @@ h3 {
     font-size: 13px;
   }
   .brief-includes span {
-    font-size: 10px;
+    font-size: 11px;
   }
   .saved-card h3 {
     font-size: 13px;
   }
   .saved-card > p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .saved-actions,
   .saved-actions > button {
@@ -2579,7 +2595,7 @@ h3 {
   flex: none;
   border-radius: 50%;
   border: 2px solid var(--line);
-  border-top-color: var(--line);
+  border-top-color: var(--accent);
   animation: spin 0.8s linear infinite;
 }
 @keyframes activity-in {
@@ -2658,8 +2674,8 @@ h3 {
   color: var(--text);
 }
 .loading-steps li.is-done::before {
-  background: var(--surface);
-  border-color: var(--line);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .loading-steps li.is-active {
   color: var(--text);
@@ -2667,7 +2683,7 @@ h3 {
 }
 .loading-steps li.is-active::before {
   border-color: var(--line);
-  border-top-color: var(--line);
+  border-top-color: var(--accent);
   animation: spin 0.8s linear infinite;
 }
 .scene-loading-note {
@@ -2711,8 +2727,8 @@ h3 {
     border-color 0.15s;
 }
 .signature-card:hover {
-  background: var(--surface);
-  border-color: var(--line);
+  background: var(--hover);
+  border-color: var(--control);
 }
 .signature-card:hover > svg:last-child {
   color: var(--accent);
@@ -2736,13 +2752,13 @@ h3 {
 }
 .signature-card strong {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
 }
 .signature-card small {
   display: block;
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   line-height: 1.45;
   margin-top: 4px;
 }
@@ -2770,7 +2786,7 @@ h3 {
   background: var(--surface);
 }
 .choice-card:hover:not(.selected) {
-  background: var(--surface);
+  background: var(--hover);
 }
 .choice-card strong {
   display: block;
@@ -2779,8 +2795,8 @@ h3 {
 }
 .choice-card small {
   display: block;
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   line-height: 1.5;
   margin-top: 4px;
 }
@@ -2804,7 +2820,7 @@ h3 {
   background: var(--surface);
 }
 .interior-options > button:hover:not(.selected) {
-  background: var(--surface);
+  background: var(--hover);
 }
 .interior-swatch {
   display: block;
@@ -2815,13 +2831,13 @@ h3 {
 }
 .interior-options strong {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
 }
 .interior-options small {
   display: block;
-  font-size: 8px;
-  color: var(--text);
+  font-size: 11px;
+  color: var(--muted);
   line-height: 1.45;
   margin-top: 4px;
 }
@@ -2830,7 +2846,7 @@ h3 {
 }
 .catalog-category {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text);
@@ -2860,10 +2876,10 @@ h3 {
   .signature-card small,
   .choice-card small,
   .interior-options small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .catalog-category {
-    font-size: 9px;
+    font-size: 11px;
   }
 }
 
@@ -2991,7 +3007,7 @@ h3 {
   background: var(--glass);
   box-shadow:
     0 8px 24px rgb(0 0 0 / 0.16),
-    inset 0 0 0 1px rgb(0 0 0 / 0.5);
+    inset 0 0 0 1px rgb(0 0 0 / 0.12);
   color: var(--text);
   font-size: 12px;
   font-weight: 500;
@@ -3053,7 +3069,7 @@ h3 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--surface);
+  background: var(--accent);
   animation: breathe 1.4s ease infinite;
 }
 .pill-time {
@@ -3100,7 +3116,7 @@ h3 {
   border-radius: 999px;
   background: var(--glass);
   color: var(--text);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   pointer-events: none;
 }
@@ -3129,7 +3145,7 @@ h3 {
   padding: 3px;
   border-radius: 9px;
   color: var(--text);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.02em;
 }
 .film-tile.starts-group {
@@ -3283,12 +3299,12 @@ h3 {
   align-items: center;
   gap: 8px;
   color: var(--text);
-  font-size: 9px;
+  font-size: 11px;
 }
 .small-line {
   width: 16px;
   height: 1px;
-  background: var(--surface);
+  background: var(--control);
 }
 .stage-title {
   display: flex;
@@ -3328,12 +3344,12 @@ h3 {
 .studio-meta i {
   width: 2px;
   height: 2px;
-  background: var(--surface);
+  background: var(--control);
   border-radius: 50%;
 }
 .custom-preview-note {
   margin: 6px 0 0;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
 }
 .stage-header-tools {
@@ -3370,7 +3386,7 @@ h3 {
   color: var(--ink);
 }
 .view-switch button:hover:not(.active) {
-  background: var(--surface);
+  background: var(--hover);
   color: var(--text);
 }
 .history-controls {
@@ -3389,7 +3405,7 @@ h3 {
   color: var(--text);
 }
 .history-controls button:hover:not(:disabled) {
-  background: var(--surface);
+  background: var(--hover);
   color: var(--text);
 }
 /* What the stage shows and how it was made, said beside the picture rather than on it. */
@@ -3397,7 +3413,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   white-space: nowrap;
 }
@@ -3408,7 +3424,7 @@ h3 {
   animation: breathe 2s ease infinite;
 }
 .scene-status strong {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--text);
@@ -3419,7 +3435,7 @@ h3 {
   border-left: 1px solid var(--line);
 }
 .scene-status .render-backend {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -3519,7 +3535,7 @@ h3 {
 }
 .stage-toolbar button:hover:not(:disabled),
 .stage-toolbar button.is-open {
-  background: var(--surface);
+  background: var(--hover);
 }
 .stage-toolbar button.is-on {
   background: var(--accent);
@@ -3535,7 +3551,7 @@ h3 {
   width: 1px;
   height: 18px;
   margin: 0 3px;
-  background: var(--surface);
+  background: var(--line);
 }
 /* Adjust scene: the setting and the time of day, above the toolbar (placed by StageToolbar). */
 .scene-popover {
@@ -3581,7 +3597,7 @@ h3 {
   background: var(--surface);
 }
 .scene-settings button:hover:not(.selected) {
-  background: var(--surface);
+  background: var(--hover);
 }
 .scene-popover .time-slider {
   margin: 8px 0 8px;
@@ -3680,7 +3696,7 @@ h3 {
   }
   .view-switch button {
     padding: 6px 8px;
-    font-size: 10px;
+    font-size: 12px;
     gap: 5px;
   }
   .view-switch svg {
@@ -3765,5 +3781,220 @@ h3 {
   .stage-toolbar-wrap,
   .stage-header-tools {
     display: none;
+  }
+}
+
+/* Links that are buttons, beside text -------------------------------------------------------- */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--control);
+  text-underline-offset: 4px;
+}
+.text-link:hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+
+/* Until the app's own code has loaded (startup.ts) or when it cannot (main.tsx). */
+.app-boot {
+  min-height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.app-boot > svg {
+  width: 40px;
+  fill: var(--accent);
+  animation: breathe 1.4s ease infinite;
+}
+
+/* A filmstrip tile before its picture: a line drawing of what the angle shows. */
+.angle-sketch {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 58%;
+  fill: none;
+  stroke: #8d8d8d;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.film-tile.is-current .angle-sketch {
+  stroke: var(--accent);
+}
+
+/* The toast's action, and the toast inside an open dialog: everything outside one is inert and
+   under its backdrop, so feedback for the dialog's own buttons has to be shown in it. */
+.toast > .toast-action {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.toast > button:hover {
+  background: var(--hover);
+}
+.toast > span {
+  flex: 1;
+}
+.modal > .toast {
+  position: sticky;
+  bottom: 16px;
+  max-width: none;
+  margin: 0 20px 20px;
+}
+
+/* On a narrow picture the activity pill sits under the corner label and stays inside the frame. */
+.scene-activity {
+  max-width: calc(100% - 24px);
+}
+@container stage (max-width: 620px) {
+  .scene-activity .build-animation {
+    display: none;
+  }
+}
+@container stage (max-width: 500px) {
+  .scene-activity {
+    top: 50px;
+  }
+}
+
+@media (max-width: 820px) {
+  /* Fingers, not pointers: controls at least 36px tall, close buttons and tabs 44px. */
+  .view-switch button {
+    min-height: 34px;
+  }
+  .history-controls button {
+    width: 34px;
+    height: 34px;
+  }
+  .stage-toolbar button {
+    height: 40px;
+    min-width: 40px;
+  }
+  .mobile-toggle {
+    min-height: 38px;
+    padding: 5px 12px;
+  }
+  .segmented button {
+    min-height: 34px;
+    padding: 6px 12px;
+  }
+  .icon-button {
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px 0 0;
+  }
+  .saved-visual > .icon-button {
+    margin: 0;
+  }
+  .header-actions button {
+    min-height: 44px;
+  }
+  .header-actions .help-button {
+    display: flex;
+  }
+  .toast > button {
+    padding: 8px;
+  }
+  /* iOS zooms the page into any field set smaller than this. */
+  .field-label input,
+  .field-label textarea,
+  .studio-layout select {
+    font-size: 16px;
+  }
+  .plan-toolbar {
+    font-size: 12px;
+  }
+  .plan-toolbar button {
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .share-visual {
+    padding: 10px 16px;
+    gap: 14px;
+  }
+  .share-visual .mini-studio {
+    width: 110px;
+    flex-shrink: 0;
+  }
+  .share-visual > span {
+    font-size: 20px;
+  }
+  .graphics-fallback {
+    gap: 12px;
+    padding: 16px 20px 64px;
+  }
+}
+@media (max-width: 480px) {
+  .header-actions {
+    gap: 14px;
+  }
+  .header-actions button:not(.help-button) {
+    gap: 6px;
+  }
+  .summary-estimate button > span {
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    text-align: left;
+  }
+  .brief-cta {
+    min-width: 0;
+  }
+  .brief-cta small {
+    display: none;
+  }
+  /* The angles and the options button share a row, so the picture gets the height. */
+  .filmstrip.is-tall {
+    padding-right: 124px;
+  }
+  .filmstrip.is-tall > :first-child {
+    margin-left: 0;
+  }
+  .filmstrip.is-tall + .stage-mobile-row {
+    position: absolute;
+    right: 0;
+    bottom: 8px;
+    padding-bottom: 0;
+  }
+  .filmstrip.is-tall + .stage-mobile-row .mobile-toggle > svg:first-child {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .filmstrip.is-tall .film-thumb {
+    width: 32px;
+  }
+  .filmstrip.is-tall {
+    gap: 3px;
+    padding-right: 116px;
+  }
+  .filmstrip.is-tall + .stage-mobile-row .mobile-toggle {
+    padding: 5px 9px;
+  }
+  .graphics-fallback {
+    gap: 8px;
+    padding: 12px 14px 56px;
+  }
+  .graphics-fallback p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .graphics-fallback .primary,
+  .graphics-fallback .secondary {
+    min-height: 40px;
+    padding: 8px 14px;
   }
 }

@@ -1,4 +1,5 @@
 import type { MouseEventHandler, ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { Check, Minus, Plus, SlidersHorizontal, X } from 'lucide-react'
 
 /** The existing Fury page chrome. Action slots own their nav, including dialog-local feedback. */
@@ -88,20 +89,33 @@ export function ConfiguratorPanelToggle({
 export function ConfiguratorNotification({
   message,
   onDismiss,
+  onUndo,
+  inDialog = false,
 }: {
   message: string
   onDismiss: () => void
+  /** Offered while the message is about a change that one Undo reverses. */
+  onUndo?: () => void
+  /** A modal dialog is open: outside it the message would be inert and under its backdrop. */
+  inDialog?: boolean
 }) {
   if (!message) return null
-  return (
+  const toast = (
     <div className="toast" role="status">
       <Check size={16} />
       <span>{message}</span>
+      {onUndo && (
+        <button className="toast-action" onClick={onUndo}>
+          Undo
+        </button>
+      )}
       <button aria-label="Dismiss notification" onClick={onDismiss}>
         <X size={14} />
       </button>
     </div>
   )
+  const dialog = inDialog ? document.querySelector('dialog[open]') : null
+  return dialog ? createPortal(toast, dialog) : toast
 }
 
 /** Footer geometry stays shared; pricing and export/inquiry policy belong to the route. */

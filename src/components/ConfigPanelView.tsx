@@ -251,13 +251,11 @@ export function ConfigPanelView({
             <div className="panel-title">
               <span className="eyebrow">FURY CO GYMS / PORTABLE UNITS</span>
               <h2>
-                Your space.
-                <br />
+                Your space. <br />
                 Your way to train.
               </h2>
               <p>
-                Purpose-built for your practice.
-                <br />
+                Purpose-built for your practice. <br />
                 Designed to feel entirely yours.
               </p>
             </div>
@@ -350,8 +348,7 @@ export function ConfigPanelView({
             <div className="panel-title">
               <span className="eyebrow">AN EXPRESSION OF YOU</span>
               <h2>
-                Beautiful.
-                <br />
+                Beautiful. <br />
                 From the outside in.
               </h2>
               <p>
@@ -582,8 +579,7 @@ export function ConfigPanelView({
             <div className="panel-title">
               <span className="eyebrow">BUILT AROUND YOUR RITUAL</span>
               <h2>
-                Your best self.
-                <br />
+                Your best self. <br />
                 Right at home.
               </h2>
               <p>{interiorDescription}</p>
@@ -665,8 +661,7 @@ export function ConfigPanelView({
             <div className="panel-title">
               <span className="eyebrow">PICTURE THE EVERYDAY</span>
               <h2>
-                A different
-                <br />
+                A different <br />
                 kind of escape.
               </h2>
               <p>Find your light. Set the scene.</p>

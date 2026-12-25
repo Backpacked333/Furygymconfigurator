@@ -151,6 +151,7 @@ describe('shared Fury ConfigPanel presentation and its two adapters', () => {
     expect(onChange).toHaveBeenLastCalledWith(setFamily(c, 'container'))
     expect(notify).toHaveBeenLastCalledWith(
       expect.stringContaining('Family-specific openings, doors, and additions are reset'),
+      onChange.mock.lastCall![0],
     )
     click('40 ft Studio')
     expect(onChange).toHaveBeenLastCalledWith({ ...c, length: 40 })
@@ -285,7 +286,7 @@ describe('shared Fury ConfigPanel presentation and its two adapters', () => {
     expect(onChange).toHaveBeenLastCalledWith({ ...c, doorsOpen: !c.doorsOpen })
   })
 
-  it('retains legacy package confirmation and equipment add callbacks', () => {
+  it('applies packages at once, undoable, and retains equipment add callbacks', () => {
     const c = empty()
     const pkg = PACKAGES.find(
       (p) =>
@@ -299,19 +300,18 @@ describe('shared Fury ConfigPanel presentation and its two adapters', () => {
       package: pkg.id,
       items: packageItems(pkg.id, c.length),
     })
-    expect(notify).toHaveBeenLastCalledWith(
-      `${pkg.name} layout applied. You can customize every item.`,
-    )
     const populated = { ...c, items: packageItems(pkg.id, c.length) }
-    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const confirm = vi.spyOn(window, 'confirm')
     legacy(2, populated)
     onChange.mockClear()
     click(pkg.name, host.querySelector('.package-options')!)
-    expect(confirm).toHaveBeenCalledOnce()
-    expect(onChange).not.toHaveBeenCalled()
-    confirm.mockReturnValue(true)
-    click(pkg.name, host.querySelector('.package-options')!)
+    // Replacing a layout never interrupts: the message carries the change its Undo takes back.
+    expect(confirm).not.toHaveBeenCalled()
     expect(onChange).toHaveBeenLastCalledWith({ ...populated, package: pkg.id })
+    expect(notify).toHaveBeenLastCalledWith(
+      `${pkg.name} layout applied. You can customize every item.`,
+      onChange.mock.lastCall![0],
+    )
     legacy(2, c)
     click(CATALOG.find((p) => p.id === 'mat')!.name, host.querySelector('.catalog-details')!)
     expect(onChange.mock.calls.at(-1)![0].items).toEqual([expect.objectContaining({ sku: 'mat' })])
