@@ -64,6 +64,7 @@ import { useShareFragment } from './lib/useShareFragment'
 import { useStagedScene } from './lib/useStagedScene'
 import { productFamily } from './lib/products'
 import { defaultQuality, type Backend, type Quality } from './render/quality'
+import { onSafeGraphics } from './render/safeMode'
 import { cloudUrl, requestedTrace } from './render/traceStatus'
 import {
   ASPECT_RATIO,
@@ -286,6 +287,15 @@ export default function App() {
       `Switched to ${next === 'high' ? 'High' : 'Lite'} quality for smoother interaction on this device. You can change it under Surroundings.`,
     )
   }, [quality, notify])
+  // The graphics device was lost: the 3D view restarts on its own, lighter (safeMode.ts).
+  useEffect(
+    () =>
+      onSafeGraphics(() => {
+        if (!qualityChosen.current) setQuality('lite')
+        notify('The 3D view restarted in a lighter mode for this device. Your design is unchanged.')
+      }),
+    [notify],
+  )
   const onCaptureReady = useCallback((capture: (() => Promise<string>) | null) => {
     captureRef.current = capture
   }, [])

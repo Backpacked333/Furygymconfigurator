@@ -9,7 +9,14 @@ import { SceneRefresh } from './SceneRefresh'
 import { Atmosphere } from './Atmosphere'
 import { InteriorProbe, SiteProbe } from './InteriorProbe'
 import { deckFront } from '../render/envelope'
-import { backendOf, createRenderer, type Backend, type Quality } from '../render/renderer'
+import {
+  backendOf,
+  createRenderer,
+  watchDevice,
+  type Backend,
+  type Quality,
+} from '../render/renderer'
+import { enterSafeGraphics, watchForCrash } from '../render/safeMode'
 import type { AngleId, GalleryCamera } from '../render/gallery'
 import { CameraRig } from './CameraRig'
 import { restoreTextures, setMaxAnisotropy } from '../render/materials'
@@ -123,7 +130,8 @@ export const SceneSurface = memo(function SceneSurface({
   onBackend?: (backend: Backend) => void
 }) {
   // A lost GPU device (driver reset, GPU process crash, the OS reclaiming memory) would leave a
-  // frozen canvas. Rebuild the renderer instead, a few times per session at most.
+  // frozen canvas. Rebuild the renderer instead, a few times per session at most, and in safe
+  // graphics: the same work on the same device would only lose it again.
   const [generation, setGeneration] = useState(0)
   // The scene stays mounted under the floor plan, so coming back from it would not remount a
   // failed 3D view the way it once did. Coming back starts a fresh attempt instead.
@@ -147,6 +155,8 @@ export const SceneSurface = memo(function SceneSurface({
       live.current = null
     }
   }, [mounted])
+  const crashWatch = useRef<(() => void) | null>(null)
+  useEffect(() => () => crashWatch.current?.(), [])
   return (
     <GraphicsBoundary key={attempt} onFallback={onFallback} onFailure={() => setFailed(true)}>
       {generation > MAX_RENDERER_REBUILDS ? (
@@ -165,16 +175,17 @@ export const SceneSurface = memo(function SceneSurface({
             sceneProgress.set('renderer')
             // Only the live renderer recovers, never one that is being torn down.
             const rebuild = () => {
-              if (live.current === mounted) setGeneration(generation + 1)
+              if (live.current !== mounted) return
+              // This crash is known: only one the page did not survive needs the marker.
+              crashWatch.current?.()
+              crashWatch.current = null
+              enterSafeGraphics()
+              setGeneration(generation + 1)
             }
             const [renderer] = await Promise.all([
               createRenderer(canvas as HTMLCanvasElement).then((renderer) => {
                 // Watch for loss as soon as the renderer exists, not after the scans are restored.
-                const report = renderer.onDeviceLost
-                renderer.onDeviceLost = (info) => {
-                  report.call(renderer, info)
-                  rebuild()
-                }
+                watchDevice(renderer, rebuild)
                 return renderer
               }),
               restoreTextures(),
@@ -186,7 +197,12 @@ export const SceneSurface = memo(function SceneSurface({
             sceneProgress.set('shaders')
             return renderer
           }}
-          onCreated={({ gl }) => onBackend?.(backendOf(gl as unknown as WebGPURenderer))}
+          onCreated={({ gl }) => {
+            const backend = backendOf(gl as unknown as WebGPURenderer)
+            crashWatch.current?.()
+            crashWatch.current = backend === 'webgpu' ? watchForCrash() : null
+            onBackend?.(backend)
+          }}
         >
           <Atmosphere config={config} quality={quality} view={view} />
           <Landscape config={config} quality={quality} />

@@ -1,13 +1,26 @@
-import { memo, useMemo, useState } from 'react'
+import { memo, useEffect, useMemo, useState } from 'react'
 import { projectDesignToConfig, type DesignEnvelope } from '../domain/design'
 import { resolveCamera } from '../domain/presentation'
 import type { Unit } from '../lib/config'
 import { skyLook } from '../lib/visuals'
 import { useStagedScene } from '../lib/useStagedScene'
-import { defaultQuality } from '../render/quality'
+import { defaultQuality, type Quality } from '../render/quality'
+import { onSafeGraphics } from '../render/safeMode'
+import { requestedTrace } from '../render/traceStatus'
 import { resolveNativeCamera } from '../render/nativeCamera'
 import { SceneSurface } from '../components/SceneSurface'
 import { ProgressiveRenderer, type ViewerStatus } from '../viewer/ProgressiveRenderer'
+
+/**
+ * This view has no frame-rate governor, so it starts a tier below the main page's Ultra unless
+ * `?quality=` asks for it.
+ */
+function liveQuality(): Quality {
+  const quality = defaultQuality()
+  return quality === 'ultra' && !new URLSearchParams(window.location.search).has('quality')
+    ? 'high'
+    : quality
+}
 
 export default memo(function LiveDesignScene({
   design,
@@ -31,7 +44,11 @@ export default memo(function LiveDesignScene({
   onUnavailable: () => void
 }) {
   const config = useMemo(() => projectDesignToConfig(design), [design])
-  const [quality] = useState(defaultQuality)
+  const [quality, setQuality] = useState(liveQuality)
+  useEffect(() => onSafeGraphics(() => setQuality(liveQuality())), [])
+  // Path tracing here can stall a laptop's GPU until the browser kills it, so it is asked for by
+  // `?trace=1`, never started by opening the view.
+  const [trace] = useState(() => requestedTrace() === true)
   const staged = useStagedScene(config, quality)
   const camera = resolveCamera(design.presentation.cameraRef)
   const pose = useMemo(() => resolveNativeCamera(design), [design])
@@ -60,6 +77,7 @@ export default memo(function LiveDesignScene({
             revision={JSON.stringify([staged.config, dimensions, unit])}
             look={look}
             quality={staged.quality}
+            trace={trace}
             place={camera.group}
             onReady={onReady}
             onStatus={onStatus}
