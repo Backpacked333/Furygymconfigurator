@@ -9,14 +9,17 @@ import { build } from 'esbuild'
 import { expect, it } from 'vitest'
 import { LOCAL_RENDER_HISTORY_DIRECTORY, LOCAL_RENDER_SOURCE_ROOT } from './localRenderPrivate'
 
+// Some CI machines have a private /home/ubuntu. This user cannot write there either, so
+// "still unreadable" proves the history was left alone as well as "still missing" does.
+const historyState = () =>
+  lstat(LOCAL_RENDER_HISTORY_DIRECTORY).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === 'ENOENT' || error.code === 'EACCES') return error.code
+    throw error
+  })
+
 it('keeps host/runner native, resolves extensionless TS, preserves fixed root/history and deterministic current build', async () => {
   const root = await mkdtemp(join(tmpdir(), 'fury-service-import-check-'))
-  const before = await lstat(LOCAL_RENDER_HISTORY_DIRECTORY).catch(
-    (error: NodeJS.ErrnoException) => {
-      if (error.code === 'ENOENT') return null
-      throw error
-    },
-  )
+  const before = await historyState()
   try {
     const compiled = await build({
       entryPoints: [join(LOCAL_RENDER_SOURCE_ROOT, 'src/image-service/localRenderPrivate.ts')],
@@ -94,13 +97,7 @@ console.log(JSON.stringify({ sourceRoot: host.SOURCE_ROOT, historyDirectory: run
         join(root, 'service-private-import-check.json'),
         JSON.stringify(report, null, 2),
       )
-      const after = await lstat(LOCAL_RENDER_HISTORY_DIRECTORY).catch(
-        (error: NodeJS.ErrnoException) => {
-          if (error.code === 'ENOENT') return null
-          throw error
-        },
-      )
-      expect(after).toEqual(before)
+      expect(await historyState()).toEqual(before)
     }
     expect(reports[0]).toEqual(reports[1])
   } finally {
