@@ -25,6 +25,15 @@ if (
       </React.StrictMode>,
     )
   })
+} else if (new URLSearchParams(window.location.search).get('experience') === 'demo') {
+  void startApplication(document.getElementById('root')!, async () => {
+    const { DemoExperience } = await import('./demo/DemoExperience')
+    ReactDOM.createRoot(document.getElementById('root')!).render(
+      <React.StrictMode>
+        <DemoExperience />
+      </React.StrictMode>,
+    )
+  })
 } else {
   void startApplication(document.getElementById('root')!, async () => {
     const { mountLegacy } = await import('./legacyEntry')
