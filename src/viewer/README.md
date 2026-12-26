@@ -14,8 +14,10 @@ load the tracer. The diagnostic image routes retain their existing restrictions.
   The legacy `Scene.tsx` supplies its existing still/cloud controller; the library adapter supplies
   the local progressive controller instead. Entering live mode never creates a cloud session.
 - `viewer/ProgressiveRenderer.tsx`: reusable R3F frame driver. Takes no product configuration,
-  pricing or image-service dependency. Raster rendering handles movement; compatible WebGPU
-  devices refine stationary views with the existing path tracer and denoiser. WebGL remains raster-only.
+  pricing or image-service dependency. Raster rendering handles movement and, by
+  default, the resting view. With `?trace=1`, compatible WebGPU devices refine stationary views with
+  the existing path tracer and denoiser; one batch of it can stall a modest GPU until the browser
+  kills its GPU process, so opening the view never starts it. WebGL remains raster-only.
 - `viewer/presentation.ts`: retains the raster frame and crossfades current traced images using
   the existing bloom, tone mapping and exposure treatment.
 
@@ -23,6 +25,13 @@ To reuse this in another configurator, supply the scene contents, camera control
 revision and a `SkyLook` environment recipe to `ProgressiveRenderer` inside an R3F canvas made with
 the shared renderer factory. The controller currently depends on FURY's material conventions and
 sky recipe; it is an internal module, **not yet an independently packaged, product-agnostic SDK**.
+
+## When the GPU gives up
+
+`render/safeMode.ts`: a lost device, or a tab that died under a WebGPU view, puts the rest of the
+visit on WebGL 2 at the Lite tier. `SceneSurface` rebuilds the canvas in place, waiting for the
+browser to hand out contexts again. Chrome reports a crashed GPU process as `destroyed`, which three
+ignores, so `watchDevice` listens for it itself.
 
 ## Sampling and lifecycle
 

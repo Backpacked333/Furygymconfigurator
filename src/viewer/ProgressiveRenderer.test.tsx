@@ -96,6 +96,7 @@ describe('progressive viewer lifecycle (mock GPU, not a visual/performance test)
       revision: 'one',
       look,
       quality: 'high',
+      trace: true,
       place: 'exterior',
       onReady: ready,
       onStatus: status,
@@ -121,6 +122,15 @@ describe('progressive viewer lifecycle (mock GPU, not a visual/performance test)
     camera.position.x = 1
     frame()
     expect(mocks.trace.halt).toHaveBeenCalled()
+    expect(status).toHaveBeenLastCalledWith('interactive')
+  })
+
+  it('never loads the tracer unless path tracing is asked for, and does not call that a failure', async () => {
+    await render({ trace: false })
+    settle()
+    expect(mocks.pipe.render).toHaveBeenCalled()
+    expect(mocks.load).not.toHaveBeenCalled()
+    expect(mocks.trace.begin).not.toHaveBeenCalled()
     expect(status).toHaveBeenLastCalledWith('interactive')
   })
 

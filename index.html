@@ -3,16 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#20221f" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Explore Fury Container Gyms and S-Series Studios. Compare published specifications, plan a concept layout, and create a brief for an official quote."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fury Co Gyms" />
+    <meta property="og:title" content="FURY — Design your space" />
+    <meta
+      property="og:description"
+      content="Configure a Fury Container Gym or S-Series Studio: finishes, openings, equipment and floor plan, then a brief for an official quote."
+    />
+    <meta property="og:image" content="https://furygymconfigurator.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A Fury S-Series Studio concept rendering" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>FURY — Design your space</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p class="app-boot" role="status">
+        <svg viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M3 5h24l-4 6H10v4h11l-4 6h-7v6H3z" />
+        </svg>
+        Loading Fury configurator…
+      </p>
+    </div>
+    <noscript>
+      <style>
+        #root {
+          display: none;
+        }
+      </style>
+      <p class="app-boot">
+        The Fury configurator needs JavaScript. Enable it and reload, or visit
+        <a href="https://www.furycogyms.com/">furycogyms.com</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -142,7 +142,7 @@ export function ShareDialog({
             ),
           )
         }
-        notice="The full configuration is in the link; no account needed. Anyone with the link can view it. Preview links may require session access. Saved builds remain on this browser, not in the cloud."
+        notice="The full configuration is in the link; no account needed. Anyone with the link can view it. Saved builds remain on this browser, not in the cloud."
       />
     </Modal>
   )

@@ -20,6 +20,7 @@ export function ProgressiveRenderer({
   revision,
   look,
   quality,
+  trace,
   place,
   onReady,
   onStatus,
@@ -28,6 +29,8 @@ export function ProgressiveRenderer({
   revision: string
   look: SkyLook
   quality: Quality
+  /** Path trace the view while it rests. Off, every frame is a raster frame. */
+  trace: boolean
   place: 'exterior' | 'interior'
   onReady: () => void
   onStatus: (status: ViewerStatus) => void
@@ -81,7 +84,7 @@ export function ProgressiveRenderer({
       pipe: createPipeline(renderer, scene, camera, quality),
       present: createProgressivePresentation(renderer),
       tracer: null as PathTraceSession | null,
-      failed: backendOf(renderer) !== 'webgpu',
+      failed: !trace || backendOf(renderer) !== 'webgpu',
       dirty: true,
       ready: false,
       tracing: false,
@@ -165,7 +168,7 @@ export function ProgressiveRenderer({
       runtime.present.dispose()
       runtime.pipe.dispose()
     }
-  }, [renderer, scene, camera, quality, invalidate])
+  }, [renderer, scene, camera, quality, trace, invalidate])
 
   useFrame(() => {
     if (props.current.active && !document.hidden) beginFrame(renderer)
@@ -207,7 +210,7 @@ export function ProgressiveRenderer({
         current.ready = true
         props.current.onReady()
       }
-      report(current.failed ? 'raster-only' : 'interactive')
+      report(trace && current.failed ? 'raster-only' : 'interactive')
       current.remaining--
       const textures = textureProgress.get()
       if (

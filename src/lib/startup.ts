@@ -1,8 +1,12 @@
 /** Dynamic entry failures must not leave a blank page or start a different renderer. */
 export async function startApplication(root: HTMLElement, mount: () => Promise<void>) {
   const loading = document.createElement('p')
+  // The same screen index.html paints before any script, so this does not flash.
+  loading.className = 'app-boot'
   loading.setAttribute('role', 'status')
-  loading.textContent = 'Loading Fury configurator…'
+  loading.innerHTML =
+    '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 5h24l-4 6H10v4h11l-4 6h-7v6H3z" /></svg>'
+  loading.append('Loading Fury configurator…')
   root.replaceChildren(loading)
   root.setAttribute('aria-busy', 'true')
   try {

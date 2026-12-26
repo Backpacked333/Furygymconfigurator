@@ -2,6 +2,7 @@ import { AgXToneMapping, RectAreaLightNode, WebGPURenderer } from 'three/webgpu'
 import { RectAreaLightTexturesLib } from 'three/addons/lights/RectAreaLightTexturesLib.js'
 
 import { requestedBackend, type Backend, type Quality } from './quality'
+import { graphicsSafe } from './safeMode'
 
 export type { Backend, Quality }
 
@@ -81,18 +82,38 @@ export function shareInstancedShaders(renderer: WebGPURenderer) {
     capabilities.getUniformBufferLimit = () => 0
 }
 
+/** How long a crashed GPU process is given to come back, and how often it is asked. */
+const RECOVERY_MS = 15_000
+const RECOVERY_STEP_MS = 400
+
+/**
+ * Resolves once the browser hands out WebGL 2 contexts again. Right after its GPU process crashed
+ * it refuses them for a moment, and a renderer built then would fail for good.
+ */
+export async function webglRecovered(
+  attempt = () => {
+    const context = document.createElement('canvas').getContext('webgl2')
+    context?.getExtension('WEBGL_lose_context')?.loseContext()
+    return context !== null
+  },
+) {
+  for (let waited = 0; !attempt() && waited < RECOVERY_MS; waited += RECOVERY_STEP_MS)
+    await new Promise((resolve) => setTimeout(resolve, RECOVERY_STEP_MS))
+}
+
 /**
  * One renderer for both GPU APIs: three's WebGPURenderer runs natively on WebGPU and falls back
  * to its WebGL 2 backend automatically, so every material and post effect is authored once in TSL.
  */
 export async function createRenderer(canvas: HTMLCanvasElement) {
   installTextureViewShim()
+  if (graphicsSafe()) await webglRecovered()
   const renderer = new WebGPURenderer({
     canvas,
     antialias: false,
     alpha: false,
     powerPreference: 'high-performance',
-    forceWebGL: requestedBackend() === 'webgl2',
+    forceWebGL: (requestedBackend() ?? (graphicsSafe() ? 'webgl2' : null)) === 'webgl2',
   })
   await renderer.init()
   stopIdleLoop(renderer)
@@ -102,6 +123,25 @@ export async function createRenderer(canvas: HTMLCanvasElement) {
   renderer.toneMapping = AgXToneMapping
   renderer.toneMappingExposure = 1
   return renderer
+}
+
+/**
+ * Calls `lost` when the renderer's device goes away, by three's own report or without one: Chrome
+ * gives a crashed GPU process the reason 'destroyed', which three takes for its own `dispose` and
+ * keeps to itself, leaving a frozen canvas. A caller that disposes the renderer hears that too.
+ */
+export function watchDevice(renderer: WebGPURenderer, lost: () => void) {
+  const report = renderer.onDeviceLost
+  renderer.onDeviceLost = (info) => {
+    report.call(renderer, info)
+    lost()
+  }
+  const { device } = renderer.backend as unknown as {
+    device?: { lost?: Promise<{ reason: string }> }
+  }
+  void device?.lost?.then(({ reason }) => {
+    if (reason === 'destroyed') lost()
+  })
 }
 
 export function backendOf(renderer: WebGPURenderer): Backend {
