@@ -264,6 +264,18 @@ h3 {
   padding: 8px 0;
   color: var(--text);
 }
+.header-actions .demo-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+}
+.header-actions .demo-back:hover {
+  text-decoration: underline;
+}
 .header-actions button:hover {
   color: var(--accent);
 }

@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from 'react'
 import {
+  ArrowLeft,
   ArrowRight,
   Bookmark,
   ChevronDown,
@@ -64,6 +65,7 @@ import { useShareFragment } from './lib/useShareFragment'
 import { useStagedScene } from './lib/useStagedScene'
 import { productFamily } from './lib/products'
 import { defaultQuality, type Backend, type Quality } from './render/quality'
+import { DEMO_HOME, demoScreen } from './demo/demoMode'
 import { onSafeGraphics } from './render/safeMode'
 import { cloudUrl, requestedTrace } from './render/traceStatus'
 import {
@@ -86,13 +88,15 @@ const Scene = lazy(() => import('./components/Scene'))
 type Dialog = 'share' | 'brief' | 'estimate' | 'library' | 'help' | null
 /** `?bench=1`: read once, as the panel is for a page opened to measure it. */
 const BENCH = benchEnabled()
+/** The screen the demo page asked for (src/demo), or null outside a demo. */
+const DEMO = demoScreen()
 /** The crossfade between a still and the 360° view, either way. */
 const LIVE_FADE_MS = 300
 
 export default function App() {
   const { config, encoded, setConfig, undo, redo, canUndo, canRedo, initialNotice } = useConfig()
   const [step, setStep] = useState(0),
-    [view, setView] = useState<View>('exterior'),
+    [view, setView] = useState<View>(DEMO === 'interior' || DEMO === 'plan' ? DEMO : 'exterior'),
     [unit, setUnit] = useState<Unit>('ft')
   const [dimensions, setDimensions] = useState(false),
     [quality, setQuality] = useState<Quality>(() => defaultQuality()),
@@ -103,7 +107,9 @@ export default function App() {
     )
   // An explicit choice (panel or ?quality=) is never overridden by the performance governor.
   const qualityChosen = useRef(new URLSearchParams(window.location.search).has('quality'))
-  const [dialog, setDialog] = useState<Dialog>(null),
+  const [dialog, setDialog] = useState<Dialog>(
+      DEMO === 'brief' || DEMO === 'estimate' || DEMO === 'share' ? DEMO : null,
+    ),
     // `undoes`: the design the message is about, while one Undo still takes it back.
     [toast, setToast] = useState<{ message: string; undoes?: Config }>({ message: initialNotice }),
     [reset, setReset] = useState(0)
@@ -114,7 +120,7 @@ export default function App() {
   // page opens one (a share link, a draft) or one is applied; kept through later edits.
   const [camera, setCamera] = useState<[number, number, number]>(() => BAKE?.hero ?? heroOf(config))
   // The gallery of path-traced stills (the default), or the live 360° view.
-  const [mode, setMode] = useState<'gallery' | 'live'>('gallery')
+  const [mode, setMode] = useState<'gallery' | 'live'>(DEMO === '360' ? 'live' : 'gallery')
   /**
    * Entering the 360° view, the still stays over the canvas until the live view has drawn a
    * settled frame, then fades ('lifting'). Leaving it, the live view's last frame is held as an
@@ -127,7 +133,7 @@ export default function App() {
   const settledAt = useRef(0)
   const settled = useSettledRuns(curtain === 'still' || freeze === 'hold')
   const reduced = useReducedMotion()
-  const [angle, setAngle] = useState<AngleId>(DEFAULT_ANGLE)
+  const [angle, setAngle] = useState<AngleId>(DEMO === 'interior' ? INTERIOR_ANGLE : DEFAULT_ANGLE)
   /** Where each view switch lands in the gallery: the angle last picked in it. */
   const lastAngles = useRef<Record<'exterior' | 'interior', AngleId>>({
     exterior: DEFAULT_ANGLE,
@@ -400,6 +406,12 @@ export default function App() {
       onBrand={() => setDialog('help')}
       headerActions={
         <nav className="header-actions" aria-label="Build actions">
+          {DEMO && (
+            <a className="demo-back" href={DEMO_HOME}>
+              <ArrowLeft size={16} />
+              <span>Demo</span>
+            </a>
+          )}
           <button onClick={() => setDialog('library')}>
             <Bookmark size={16} />
             <span>My builds</span>

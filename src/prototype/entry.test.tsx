@@ -22,6 +22,7 @@ describe('actual application entry selection (mocked modules, no renderer startu
       calls.legacyImport()
       return { mountLegacy: calls.mountLegacy }
     })
+    vi.doMock('../demo/DemoExperience', () => ({ DemoExperience: () => null }))
     vi.doMock('./ImageConfigurator', () => {
       calls.prototypeImport()
       return { ImageConfigurator: () => null }
@@ -56,5 +57,13 @@ describe('actual application entry selection (mocked modules, no renderer startu
     expect(calls.mountLegacy).toHaveBeenCalledTimes(prototype ? 0 : 1)
     expect(calls.prototypeImport).toHaveBeenCalledTimes(prototype ? 1 : 0)
     expect(calls.render).toHaveBeenCalledTimes(prototype ? 1 : 0)
+  })
+  it('opens the demo page on its own route, without either configurator', async () => {
+    window.history.replaceState(null, '', '/?experience=demo')
+    await import('../main')
+    await calls.start.mock.calls[0][1]()
+    expect(calls.render).toHaveBeenCalledOnce()
+    expect(calls.legacyImport).not.toHaveBeenCalled()
+    expect(calls.prototypeImport).not.toHaveBeenCalled()
   })
 })
